@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemaarabfamily - سينما الأسرة العربية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2e63;
+            --secondary: #08d9d6;
+            --accent: #ffde7d;
+            --dark: #0f0f1a;
+            --darker: #070711;
+            --light: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-2: linear-gradient(135deg, var(--accent), var(--primary));
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            --transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* تأثيرات الجسيمات المتقدمة */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: float 8s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            50% { 
+                transform: translateY(-100px) rotate(180deg) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        /* تأثير الضباب الخلفي */
+        .fog-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 46, 99, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(8, 217, 214, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 222, 125, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: fogMove 20s infinite alternate;
+        }
+
+        @keyframes fogMove {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-50px, -50px) scale(1.1); }
+        }
+
+        /* الهيدر المتطور */
+        .glass-header {
+            background: rgba(15, 15, 26, 0.7);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .glass-header.scrolled {
+            background: rgba(7, 7, 17, 0.95);
+            padding: 0.5rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 30px rgba(255, 222, 125, 0.4);
+            transition: var(--transition);
+            filter: drop-shadow(0 0 10px rgba(255, 222, 125, 0.3));
+        }
+
+        .logo-img:hover {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 222, 125, 0.6);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 222, 125, 0.4);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            right: 0;
+            background: var(--gradient);
+            transition: width 0.4s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .cta-glow {
+            background: var(--gradient);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 30px rgba(255, 46, 99, 0.5);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+        
+        .cta-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .cta-glow:hover::before {
+            left: 100%;
+        }
+
+        .cta-glow:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 46, 99, 0.7);
+        }
+
+        /* القائمة الجانبية المتطورة */
+        .side-menu {
+            position: fixed;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 999;
+        }
+
+        .menu-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .menu-dot.active {
+            background: var(--accent);
+            transform: scale(1.4);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 222, 125, 0.6);
+        }
+
+        .menu-dot::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            color: var(--light);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-dot:hover::after {
+            opacity: 1;
+            left: 35px;
+        }
+
+        /* قسم Hero المتطور */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 50px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(255, 46, 99, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(8, 217, 214, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(7, 7, 17, 0.9), rgba(15, 15, 26, 0.9));
+            z-index: -1;
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            padding: 5rem 4rem;
+            border-radius: 30px;
+            max-width: 1000px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--accent), var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 0 0 40px rgba(255, 222, 125, 0.4);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            animation: fadeInUp 1s ease-out 0.2s both;
+            font-weight: 600;
+            line-height: 1.3;
+            text-shadow: 0 0 20px rgba(255, 222, 125, 0.3);
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 30px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 30px rgba(255, 46, 99, 0.5);
+            font-size: 1.2rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            padding: 18px 40px;
+            border-radius: 50px;
+            color: var(--secondary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--secondary);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            box-shadow: 0 0 30px rgba(8, 217, 214, 0.5);
+        }
+
+        /* الأقسام العامة */
+        .section {
+            padding: 120px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 5rem;
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(255, 46, 99, 0.5);
+        }
+
+        /* قسم من نحن */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 25px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .feature:hover::before {
+            opacity: 0.1;
+        }
+
+        .feature:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--accent);
+            transition: var(--transition);
+            filter: drop-shadow(0 0 10px rgba(255, 222, 125, 0.3));
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        .feature h4 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .feature p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .responsive-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 25px;
+            display: block;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+        }
+
+        .responsive-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* قسم رؤيتنا */
+        .cinema-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cinema-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            margin-bottom: 60px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .cinema-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 50px 35px;
+            border-radius: 25px;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .value-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow);
+        }
+
+        .value-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            transition: var(--transition);
+            filter: drop-shadow(0 0 10px rgba(255, 222, 125, 0.3));
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.3);
+        }
+
+        .value-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--light);
+            font-weight: 700;
+        }
+
+        .value-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* قسم أفلامنا */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .project-image {
+            height: 280px;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-content {
+            padding: 35px 30px;
+        }
+
+        .project-title {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* قسم انضم إلينا */
+        .join-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .join-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            margin-bottom: 60px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        .positions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .position-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 50px 35px;
+            border-radius: 25px;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .position-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--gradient);
+            transition: var(--transition);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .position-card:hover::after {
+            height: 100%;
+        }
+
+        .position-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow);
+        }
+
+        .position-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            transition: var(--transition);
+            filter: drop-shadow(0 0 10px rgba(255, 222, 125, 0.3));
+        }
+
+        .position-card:hover .position-icon {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        .position-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--light);
+            font-weight: 700;
+        }
+
+        .position-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* النماذج */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .contact-info, .contact-form {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .contact-info h3, .contact-form h3 {
+            color: var(--accent);
+            margin-bottom: 40px;
+            font-size: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .contact-details {
+            margin-bottom: 40px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .contact-detail:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(15px);
+            border-color: var(--glass-border);
+        }
+
+        .contact-detail i {
+            margin-left: 20px;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            width: 40px;
+            text-align: center;
+            filter: drop-shadow(0 0 10px rgba(8, 217, 214, 0.3));
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: var(--light);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 20px rgba(8, 217, 214, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* الفوتر */
+        footer {
+            background: rgba(7, 7, 17, 0.95);
+            padding: 80px 5% 30px;
+            border-top: 1px solid var(--glass-border);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            transform: translateX(10px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+
+        /* تأثيرات الحركة */
+        .reveal {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: opacity 1s cubic-bezier(0.5, 0, 0, 1), transform 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal.delay-1 { transition-delay: 0.1s; }
+        .reveal.delay-2 { transition-delay: 0.2s; }
+        .reveal.delay-3 { transition-delay: 0.3s; }
+
+        .magnetic {
+            transition: var(--transition);
+        }
+        .magnetic:hover {
+            transform: scale(1.08);
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--gradient);
+            z-index: 1001;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 46, 99, 0.5);
+        }
+
+        /* تأثيرات الاستجابة */
+        @media (max-width: 1200px) {
+            .hero-content h1 { font-size: 4.2rem; }
+            .hero-subtitle { font-size: 2.2rem; }
+            .section-title { font-size: 3.5rem; }
+            .side-menu { left: 20px; }
+        }
+
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            .hero-content {
+                padding: 4rem 3rem;
+            }
+            .hero-content h1 { 
+                font-size: 3.5rem; 
+            }
+            .hero-subtitle { 
+                font-size: 2rem; 
+            }
+            .hero-description {
+                font-size: 1.3rem;
+            }
+            .side-menu {
+                display: none;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-subtitle {
+                font-size: 1.8rem;
+            }
+            .hero-description {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 3rem;
+            }
+            nav {
+                padding: 1rem 5%;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 350px;
+                justify-content: center;
+            }
+            .footer-content {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 100px 5% 30px;
+            }
+            .hero-content {
+                padding: 3rem 2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.6rem;
+            }
+            .hero-description {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* هامبورجر للجوال */
+        .hamburger {
+            display: none;
+            font-size: 2.2rem;
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(7, 7, 17, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 2rem 0;
+                gap: 1.5rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+                border-top: 1px solid var(--glass-border);
+            }
+            .nav-links.active {
+                max-height: 500px;
+                padding: 2rem 0;
+            }
+            .cta-glow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="particles-container" id="particlesContainer"></div>
+    <div class="fog-background"></div>
+
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-dot active" data-tooltip="الرئيسية" data-target="home"></div>
+        <div class="menu-dot" data-tooltip="من نحن" data-target="about"></div>
+        <div class="menu-dot" data-tooltip="رؤيتنا" data-target="vision"></div>
+        <div class="menu-dot" data-tooltip="أفلامنا" data-target="projects"></div>
+        <div class="menu-dot" data-tooltip="إنضم إلينا" data-target="join"></div>
+        <div class="menu-dot" data-tooltip="اتصل بنا" data-target="contact"></div>
+    </div>
+
+    <header class="glass-header" id="mainHeader">
+        <nav>
+            <div class="logo-container magnetic">
+                <img src="https://image2url.com/images/1760549573276-b1bbb1ba-0d1a-41d3-93c8-38e2798dd6f1.jpeg" alt="Cinemaarabfamily" class="logo-img">
+                <div class="logo">
+                    <span class="logo-icon">🎬</span>
+                    Cinemaarabfamily
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="#home" class="magnetic">الرئيسية</a>
+                <a href="#about" class="magnetic">من نحن</a>
+                <a href="#vision" class="magnetic">رؤيتنا</a>
+                <a href="#projects" class="magnetic">أفلامنا</a>
+                <a href="#join" class="magnetic">إنضم إلينا</a>
+                <a href="#contact" class="magnetic">اتصل بنا</a>
+            </div>
+            <button class="cta-glow magnetic">شاهد أفلامنا</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section" id="home">
+            <div class="hero-background"></div>
+            <div class="hero-content">
+                <h1>Cinemaarabfamily</h1>
+                <div class="hero-subtitle">سينما الأسرة العربية - الوجهة الأولى للعائلة</div>
+                <p class="hero-description">
+                    نقدم محتوى سينمائي عائلي هادف يجمع بين الترفيه والقيم، لنكون الوجهة الأولى للعائلة العربية 
+                    في عالم الأفلام والرسوم المتحركة. نرسم البسمة وننشر القيم الإيجابية من خلال قصصنا المؤثرة.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary magnetic">
+                        <i class="fas fa-play-circle"></i>
+                        اكتشف أفلامنا
+                    </a>
+                    <a href="#vision" class="btn-secondary magnetic">
+                        <i class="fas fa-eye"></i>
+                        تعرف على رؤيتنا
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <h2 class="section-title reveal">من نحن</h2>
+            <div class="about-content">
+                <div class="reveal">
+                    <p class="about-text">
+                        <strong>Cinemaarabfamily</strong> هي مبادرة إعلامية رائدة تهدف إلى إنتاج محتوى سينمائي عائلي هادف. 
+                        نحن نؤمن بأن السينما العائلية هي ركيزة أساسية في بناء مجتمع واعٍ ومتماسك، 
+                        ونسعى من خلال إنتاجاتنا إلى تقديم محتوى يليق بالعائلة العربية ويواكب تطلعاتها.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature magnetic reveal delay-1">
+                            <div class="feature-icon">🎯</div>
+                            <h4>رؤية واضحة</h4>
+                            <p>الريادة في سينما الأسرة العربية الهادفة</p>
+                        </div>
+                        <div class="feature magnetic reveal delay-2">
+                            <div class="feature-icon">🌟</div>
+                            <h4>جودة عالية</h4>
+                            <p>إنتاج محتوى مبتكر واحترافي</p>
+                        </div>
+                        <div class="feature magnetic reveal delay-3">
+                            <div class="feature-icon">🤝</div>
+                            <h4>شراكات</h4>
+                            <p>بناء علاقات إيجابية ومثمرة</p>
+                        </div>
+                        <div class="feature magnetic reveal delay-1"> 
+                            <div class="feature-icon">🌍</div>
+                            <h4>عالمية</h4>
+                            <p>من العالم العربي إلى العالم أجمع</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="magnetic reveal delay-2">
+                    <img src="https://image2url.com/images/1760560848922-55acb712-bdbc-4a69-aa71-d87569fc4ad2.jpeg" alt="فريق Cinemaarabfamily" class="responsive-img">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="vision">
+            <h2 class="section-title reveal">رؤيتنا</h2>
+            <div class="cinema-content">
+                <p class="cinema-text reveal">
+                    نطمح إلى أن نكون الوجهة الأولى للعائلة العربية في مجال السينما العائلية الهادفة. 
+                    نسعى لخلق محتوى يجمع بين المتعة والفائدة، الترفيه والتعليم، الإبداع والأصالة. 
+                    نؤمن بأن لكل عائلة قصة ترويها، ولكل طفل حلم يطمح لتحقيقه.
+                </p>
+                <div class="cinema-values">
+                    <div class="value-card magnetic reveal delay-1">
+                        <div class="value-icon">🏡</div>
+                        <h3 class="value-title">قيم عائلية</h3>
+                        <p>نعزز القيم الأسرية والترابط العائلي في جميع إنتاجاتنا</p>
+                    </div>
+                    <div class="value-card magnetic reveal delay-2">
+                        <div class="value-icon">🎭</div>
+                        <h3 class="value-title">ترفيه هادف</h3>
+                        <p>نقدم محتوى ترفيهياً يحمل رسائل إيجابية وقيم نبيلة</p>
+                    </div>
+                    <div class="value-card magnetic reveal delay-3">
+                        <div class="value-icon">🌍</div>
+                        <h3 class="value-title">هوية عربية</h3>
+                        <p>نحتفي بتراثنا العربي ونقدمه بأسلوب عصري وجذاب</p>
+                    </div>
+                    <div class="value-card magnetic reveal delay-1">
+                        <div class="value-icon">🚀</div>
+                        <h3 class="value-title">إبداع مستمر</h3>
+                        <p>نواكب أحدث التقنيات ونبتكر في طرق سرد القصص</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <h2 class="section-title reveal">أفلامنا</h2>
+            <div class="projects-grid">
+                <div class="project-card magnetic reveal">
+                    <div class="project-image" style="background: linear-gradient(45deg, var(--primary), var(--accent));"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">مغامرات العائلة</h3>
+                        <p class="project-description">سلسلة عائلية تروي مغامرات عائلة مصرية في رحلاتها المثيرة عبر المحافظات</p>
+                    </div>
+                </div>
+                <div class="project-card magnetic reveal delay-1">
+                    <div class="project-image" style="background: linear-gradient(45deg, var(--secondary), var(--primary));"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">أبطال الحي</h3>
+                        <p class="project-description">قصة مجموعة أطفال يتعلمون قيم التعاون والإبداع في مغامرات حيهم</p>
+                    </div>
+                </div>
+                <div class="project-card magnetic reveal delay-2">
+                    <div class="project-image" style="background: linear-gradient(45deg, var(--accent), var(--secondary));"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">حكايات الجدة</h3>
+                        <p class="project-description">سلسلة تحكي تراثنا العربي عبر حكايات الجدة المليئة بالحكمة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="join">
+            <h2 class="section-title reveal">إنضم إلينا</h2>
+            <div class="join-content">
+                <p class="join-text reveal">
+                    نبحث دائمًا عن المواهب المبدعة والطموحة للانضمام إلى فريق Cinemaarabfamily. 
+                    إذا كنت شغوفًا بصناعة السينما العائلية وتريد أن تكون جزءًا من رحلتنا، 
+                    نود أن نسمع منك.
+                </p>
+                <div class="positions-grid">
+                    <div class="position-card magnetic reveal">
+                        <div class="position-icon">🎨</div>
+                        <h3 class="position-title">فنان رسوم متحركة</h3>
+                        <p>مبدع في رسم الشخصيات وتحريكها</p>
+                    </div>
+                    <div class="position-card magnetic reveal delay-1">
+                        <div class="position-icon">✍️</div>
+                        <h3 class="position-title">كاتب سيناريو</h3>
+                        <p>صانع القصص والمغامرات المثيرة</p>
+                    </div>
+                    <div class="position-card magnetic reveal delay-2">
+                        <div class="position-icon">🎵</div>
+                        <h3 class="position-title">مؤلف موسيقي</h3>
+                        <p>صانع الألحان والموسيقى التصويرية</p>
+                    </div>
+                </div>
+                <a href="#application-form" class="btn-primary magnetic reveal" style="margin-top: 60px;">
+                    <i class="fas fa-user-plus"></i>
+                    تقديم طلب الانضمام
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="application-form">
+            <h2 class="section-title reveal"></h2>
+            <div class="contact-form reveal" style="max-width: 900px; margin: 0 auto;">
+                <h3>املأ بياناتك وانضم لعائلتنا</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="join-name">الاسم الكامل</label>
+                        <input type="text" id="join-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-email">البريد الإلكتروني</label>
+                        <input type="email" id="join-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-phone">رقم الهاتف</label>
+                        <input type="tel" id="join-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-position">الوظيفة المتقدم لها</label>
+                        <select id="join-position" class="form-control" required>
+                            <option value="">اختر الوظيفة...</option>
+                            <option value="animator">فنان رسوم متحركة</option>
+                            <option value="writer">كاتب سيناريو</option>
+                            <option value="composer">مؤلف موسيقي</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-portfolio">رابط معرض الأعمال (Portfolio)</label>
+                        <input type="url" id="join-portfolio" class="form-control" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="join-cv" class="btn-secondary" style="text-align: center; display: block; cursor: pointer; padding: 18px;">
+                            <i class="fas fa-upload"></i>
+                            تحميل السيرة الذاتية (PDF, DOCX)
+                        </label>
+                        <input type="file" id="join-cv" style="display: none;" required accept=".pdf,.doc,.docx">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 20px; font-size: 1.2rem;">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الطلب
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <h2 class="section-title reveal">اتصل بنا</h2>
+            <div class="contact-content">
+                <div class="contact-info reveal delay-1">
+                    <h3>تواصل معنا</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>القاهرة، جمهورية مصر العربية</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@cinemaarabfamily.com</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>+20 100 123 4567</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>الأحد - الخميس: 8 ص - 5 م</span>
+                        </div>
+                    </div>
+                    <p>نحن هنا للإجابة على استفساراتك والاستماع لأفكارك. لا تتردد في التواصل معنا!</p>
+                </div>
+                <div class="contact-form reveal delay-2">
+                    <h3>أرسل رسالة</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; padding: 20px; font-size: 1.2rem;">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cinemaarabfamily</h3>
+                <p>الوجهة الأولى للعائلة العربية في مجال السينما العائلية الهادفة، نقدم محتوى يجمع بين الترفيه والقيم.</p>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#home">الرئيسية</a>
+                <a href="#vision">رؤيتنا</a>
+                <a href="#projects">أفلامنا</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p>القاهرة، جمهورية مصر العربية</p>
+                <p>info@cinemaarabfamily.com</p>
+                <p>+20 100 123 4567</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Cinemaarabfamily. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء الجسيرات المتحركة المتقدمة
+            const particlesContainer = document.getElementById('particlesContainer');
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 25 + 5;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animationDuration = Math.random() * 10 + 5;
+                const animationDelay = Math.random() * 8;
+                const colors = ['#ff2e63', '#08d9d6', '#ffde7d'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = left + 'vw';
+                particle.style.top = top + 'vh';
+                particle.style.animationDuration = animationDuration + 's';
+                particle.style.animationDelay = animationDelay + 's';
+                particle.style.background = randomColor;
+                particle.style.boxShadow = `0 0 20px ${randomColor}`;
+                
+                particlesContainer.appendChild(particle);
+            }
+
+            // تأثير التمرير للهيدر
+            const mainHeader = document.getElementById('mainHeader');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    mainHeader.classList.add('scrolled');
+                } else {
+                    mainHeader.classList.remove('scrolled');
+                }
+            });
+
+            // شريط التقدم
+            const progressBar = document.getElementById('progressBar');
+            window.addEventListener('scroll', () => {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+
+            // القائمة الجانبية
+            const sideMenu = document.getElementById('sideMenu');
+            const menuDots = document.querySelectorAll('.menu-dot');
+            const sections = document.querySelectorAll('section');
+
+            const updateSideMenu = () => {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.scrollY >= sectionTop - 300) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                menuDots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.getAttribute('data-target') === currentSection) {
+                        dot.classList.add('active');
+                    }
+                });
+            };
+
+            menuDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const target = dot.getAttribute('data-target');
+                    document.getElementById(target).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // هامبورجر للجوال
+            const hamburger = document.getElementById('hamburger-menu');
+            const navLinks = document.getElementById('nav-links');
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                // تغيير الأيقونة
+                const icon = hamburger.querySelector('i');
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // إغلاق القائمة عند النقر على رابط
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    const icon = hamburger.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // تأثير المغناطيسية المتقدم
+            if (window.innerWidth > 992) {
+                const magneticElements = document.querySelectorAll('.magnetic');
+                magneticElements.forEach(el => {
+                    el.addEventListener('mousemove', (e) => {
+                        const rect = el.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        
+                        const deltaX = (x - centerX) / centerX * 15;
+                        const deltaY = (y - centerY) / centerY * 15;
+                        
+                        el.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+                    });
+                    
+                    el.addEventListener('mouseleave', () => {
+                        el.style.transform = 'translate(0, 0)';
+                    });
+                });
+            }
+
+            // تحديث اسم الملف المرفوع
+            const fileInput = document.getElementById('join-cv');
+            if (fileInput) {
+                const fileLabel = document.querySelector('label[for="join-cv"]');
+                const originalLabelText = fileLabel.innerHTML;
+
+                fileInput.addEventListener('change', function() {
+                    if (this.files.length > 0) {
+                        fileLabel.innerHTML = `<i class="fas fa-file"></i> ${this.files[0].name}`;
+                    } else {
+                        fileLabel.innerHTML = originalLabelText;
+                    }
+                });
+            }
+
+            // تأثيرات التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(this.getAttribute('href'));
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // تأثيرات الظهور عند التمرير
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // تحديث القائمة الجانبية أثناء التمرير
+            window.addEventListener('scroll', updateSideMenu);
+            updateSideMenu(); // Initial check
+
+            // تأثيرات إضافية للصفحة
+            window.addEventListener('load', () => {
+                document.body.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
